@@ -1,6 +1,6 @@
 # 心脏三维标测，颜色从哪里来？
 
-[在线演示](https://tianjingsteve123.github.io/cardiac-eam-lab/) · [中文报告](https://tianjingsteve123.github.io/cardiac-eam-lab/cardiac-eam.pdf) · [激动回放](https://tianjingsteve123.github.io/cardiac-eam-lab/activation.gif) · [代码和数据 ZIP](https://tianjingsteve123.github.io/cardiac-eam-lab/starter.zip)
+[英文版](https://tianjingsteve123.github.io/demos/cardiac-eam/) · [在线演示](https://tianjingsteve123.github.io/cardiac-eam-lab/) · [中文报告](https://tianjingsteve123.github.io/cardiac-eam-lab/cardiac-eam.pdf) · [激动回放](https://tianjingsteve123.github.io/cardiac-eam-lab/activation.gif) · [代码和数据 ZIP](https://tianjingsteve123.github.io/cardiac-eam-lab/starter.zip)
 
 以 CARTO 3 左心室窦律标测为例，比较电图、采样坐标和网格着色。网页不依赖外部脚本。原始地图、教学插值和非接触数值实验三个部分使用不同的输入，不能相互充当临床真值。研究资料核对至 2026-12-19。
 
@@ -12,14 +12,24 @@
 python3 starter.py
 python3 explore.py
 python3 starter.py --export pt1.json
+python3 workbench.py --export case.json
+python3 -m unittest test_workbench
 ```
 
-最后一条会写出网页所用的 JSON，目标文件须尚不存在。网页的 HTML 含内嵌的完整 JSON、绘图源码、流程图及脚本。若要在项目中替换数据，须同时更新写入文案的统计数字和示例，不能只换文件。
+starter.py 生成 4 条记录的简例。workbench.py 使用 checksums.txt 和 starter.py 生成网页内嵌的完整 case.json。两个导出文件须尚不存在。最后一条命令核对波形、重复采样点、偏移实验和有向图。网页的 HTML 含内嵌的完整 JSON、绘图源码、流程图及脚本。若要在项目中替换数据，须同时更新写入文案的统计数字和示例，不能只换文件。
 
 - Pt1 有 157 个电图 ID，对应 132 个不同顶点。4,268 个顶点，8,742 个三角面，3,651 个顶点有值，617 个顶点缺值。第一个顶点的 Python 编号为 0。以 XYZ 完全相等连接，仅对当前样例验证。
 - Pt1/P1003、P1007、P1011 都位于 Python 编号 2737 的顶点。峰峰值按 WFDB 头文件增益换算，时间窗为样本 1900 到 2200，含两端。原始数据经 CARTO 滤波，作者说明只有末搏可靠。标注的时间为相对记录开始、从零计的毫秒，与地图的 LAT 参考不同。
 - 地图列名为 Voltage 和 LAT，没有把单位写入表头。网页按通行的 mV 和 ms 显示。教学插值在网格边上搜索 4 个最近的采样顶点，用 1/d² 加权。距离阈值 10 时显示 1,859 个顶点。缺值不会冒充 0。实际操作产生的消融点单独叠加，未标记治疗成败。
-- 脚本只解析选定的四条记录，不是通用解析器。全库研究请用 [WFDB](https://wfdb.readthedocs.io/) 并按患者划分。复核时将坐标重叠的记录放入同一组。
+- 解析器针对 Pt1 的文件结构，已验证 157 组记录。全库研究请用 [WFDB](https://wfdb.readthedocs.io/) 并按患者划分。复核时将坐标重叠的记录放入同一组。
+
+## 工作台与外部项目
+
+- 选 P71，将时间窗从 1900–2200 ms 缩至 2010–2090 ms，峰峰值从 1.389 变为 0.453 mV。网页用同位置中位数着色，每个位置一个点。A、P、U 分别表示异常、生理、未确定。橙色区间为专家标注，红点为窗内波峰与波谷。3 条曲线分别使用自己的电压刻度。
+- 在“覆盖与定位”中选“定位偏移”。沿 X 轴平移 2 个原坐标单位，132 个位置中有 86 个的最近顶点改变。这是假设的坐标误差。[Anser EMT](https://github.com/AnserEMT) 仅用作电磁定位工程参考。
+- 在“传播图”中沿网格边用 Dijkstra 寻找间距小于 7 的 314 对位置，剔除 8 对 LAT 相等的点。按 0.20 至 2.00 的距离与时间差比值筛选，得到 197 条边、100 个关联位置。方向严格按单一 LAT 递增，必然无环。该图不能识别室速靶点。
+- [OpenEP](https://openep.io/) 的 Python 实验读取已转换的 MATLAB 示例 2。[OpenDGM](https://opendgm.ugent.be/) 使用独立合成八点环。[AugmentA](https://github.com/KIT-IBT/AugmentA) 仅核对其左心房样本的几何和字段。原始左室样本不用于心房建模。三个实验均有独立脚本。
+- [在线实验说明](https://tianjingsteve123.github.io/cardiac-eam-lab/#tools) · [运行环境与版本](experiments.md) · [Python 工作台](workbench.py)。所有定位偏移、邻接阈值与窗口参数均用于教学，未经设备验证。
 
 ## Experiments
 
@@ -53,4 +63,4 @@ curl -fLsS https://raw.githubusercontent.com/jenniferhellar/magic-lat/5554944b6e
 - Orrù M, Baldazzi G, Zirolia D, Bertagnolli L, Viola G, Solinas MG, Pani D. [Annotated dataset of post-ischemic ventricular tachycardia electrograms (ARGO), version 1.0.0](https://doi.org/10.13026/8gh2-e660). PhysioNet, 2026. [文件说明](https://physionet.org/files/argo/1.0.0/README.txt)。
 - Orrù M et al. [The ARGO dataset: annotated and delineated intracardiac electrograms of post-ischemic ventricular tachycardia](https://doi.org/10.1371/journal.pone.0350993). PLOS ONE 21(6), 2026.
 - Pollard T et al. [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z). Nature Health, 2026.
-- 数据包中的 Pt1 是节选，5 个几何和标测表格、4 组 .dat、.hea 和 .annotation_consensus 均保留原始字节。使用原站点的 SHA256SUMS.txt 逐一核验。另附原始全库 README，已更名为 README-ARGO.txt。网页截取双极波形并以 3D 网格、颜色、教学插值及 LAT 关键帧作二次展示。完整数据和各作者的其他记录应从 [PhysioNet](https://physionet.org/content/argo/1.0.0/) 获取。
+- 数据包中的 Pt1 是节选，5 个几何和标测表格、157 组 .dat、.hea 和 .annotation_consensus 均保留原始字节。使用原站点的 SHA256SUMS.txt 逐一核验。另附原始全库 README，已更名为 README-ARGO.txt。网页截取双极、单极和体表 II 导联波形并以 3D 网格、颜色、教学插值及 LAT 关键帧作二次展示。完整数据和各作者的其他记录应从 [PhysioNet](https://physionet.org/content/argo/1.0.0/) 获取。
