@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="eamflow-title eamflow-desc" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152d37" font-size="23">
+  <title id="eamflow-title">接触式心内膜标测与非接触式电位反演</title>
+  <desc id="eamflow-desc">左侧从接触点电图提取激动时间和电压，在心内膜曲面上插值。右侧在已知几何条件下，用基本解法和正则化逐帧反演心内膜电位，再从时间序列分析重复的相位模式。相位分析是可选的后续步骤。</desc>
+  <rect width="720" height="440" fill="#f7f8f5"/>
+  <path d="M360 18V422M17 371H344M376 371H703" fill="none" stroke="#bbc9c7" stroke-width="1.4"/>
+  <g font-size="28" font-weight="600" text-anchor="middle">
+    <text x="180" y="44" fill="#006c61">接触式标测</text>
+    <text x="540" y="44" fill="#254f83">非接触式反演</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <g stroke="#006c61">
+      <path d="M18 61H342M42 137V170m-6-7 6 7 6-7M42 239V272m-6-7 6 7 6-7"/>
+      <path d="M18 120Q43 101 65 122M22 87Q44 86 46 110" stroke-width="3.3"/>
+      <g fill="#006c61" stroke="#f7f8f5" stroke-width="1.4">
+        <circle cx="26" cy="115" r="4"/><circle cx="46" cy="111" r="5"/><circle cx="60" cy="118" r="4"/>
+      </g>
+      <path d="M17 206H27L32 200 38 224 43 187 49 213 54 206H67" stroke-width="2.8"/>
+      <path d="M43 181V228" stroke-dasharray="3 4" stroke-width="1.5"/>
+      <path d="M19 300Q44 278 63 300L66 322Q42 306 21 328Z" fill="#dfefea"/>
+      <path d="M20 314Q44 293 65 311M32 292L34 320M49 290L50 315" stroke-width="1.5"/>
+      <g fill="#006c61" stroke="none"><circle cx="20" cy="314" r="3.5"/><circle cx="49" cy="290" r="3.5"/><circle cx="50" cy="315" r="3.5"/></g>
+    </g>
+    <g stroke="#254f83" transform="translate(360 0)">
+      <path d="M18 61H342M42 137V170m-6-7 6 7 6-7M42 239V272m-6-7 6 7 6-7"/>
+      <path d="M37 81C10 81 10 126 42 126S74 81 47 81M42 78V88" stroke-width="2.6"/>
+      <ellipse cx="42" cy="102" rx="13" ry="14"/>
+      <ellipse cx="42" cy="102" rx="5" ry="14" stroke-width="1.5"/>
+      <g fill="#254f83" stroke="none"><circle cx="29" cy="102" r="3"/><circle cx="55" cy="102" r="3"/><circle cx="37" cy="102" r="3"/><circle cx="47" cy="102" r="3"/></g>
+      <path d="M19 187Q42 166 65 187M19 222Q42 243 65 222" stroke-width="3.2"/>
+      <path d="M42 204L24 191m3 8-3-8 8 1M42 204L60 191m-8 1 8-1-3 8M42 204V223m-5-6 5 6 5-6" stroke-width="2"/>
+      <circle cx="42" cy="204" r="4" fill="#254f83"/>
+      <path d="M17 295C27 271 32 319 42 295S57 319 67 295M17 317C27 293 32 341 42 317S57 341 67 317"/>
+      <path d="M23 284V331M48 284V331" stroke-dasharray="3 4" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g font-size="25" font-weight="600">
+    <text x="81" y="100">在心内膜上采点</text>
+    <text x="81" y="202">对齐心拍，逐点标注</text>
+    <text x="81" y="304">在心内膜曲面上插值</text>
+    <text x="441" y="100">同步采集腔内电位</text>
+    <text x="441" y="202">逐帧反演心内膜电位</text>
+    <text x="441" y="304">从电位序列提取相位</text>
+  </g>
+  <g fill="#37525a">
+    <text x="81" y="132">记录坐标、时间和电图</text>
+    <text x="81" y="234">激动时间 LAT 与电压 Vpp</text>
+    <text x="81" y="336">用留出的采样点检验误差</text>
+    <text x="441" y="132">已知腔壁和电极的位置</text>
+    <text x="441" y="234">基本解法 MFS 加正则化</text>
+    <text x="441" y="336">寻找反复出现的相位模式</text>
+  </g>
+  <g text-anchor="middle" font-weight="500">
+    <text x="180" y="411" fill="#006c61">采点稀疏处的插值误差可能更大</text>
+    <text x="540" y="411" fill="#254f83">精度受电极离壁距离和噪声影响</text>
+  </g>
+</svg>

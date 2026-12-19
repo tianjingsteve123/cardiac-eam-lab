@@ -1,0 +1,56 @@
+# 心脏三维标测，颜色从哪里来？
+
+[在线演示](https://tianjingsteve123.github.io/cardiac-eam-lab/) · [中文报告](https://tianjingsteve123.github.io/cardiac-eam-lab/cardiac-eam.pdf) · [激动回放](https://tianjingsteve123.github.io/cardiac-eam-lab/activation.gif) · [代码和数据 ZIP](https://tianjingsteve123.github.io/cardiac-eam-lab/starter.zip)
+
+以 CARTO 3 左心室窦律标测为例，比较电图、采样坐标和网格着色。网页不依赖外部脚本。原始地图、教学插值和非接触数值实验三个部分使用不同的输入，不能相互充当临床真值。研究资料核对至 2026-12-19。
+
+## 快速运行
+
+下载并解压 starter.zip，进入解压目录。如果只下载了 starter.py，首次运行会从 PhysioNet 下载所需的 17 个文件，解压包内则无需联网。用 Python 3.9 或更高版本，无需先装分析软件。
+
+```sh
+python3 starter.py
+python3 explore.py
+python3 starter.py --export pt1.json
+```
+
+最后一条会写出网页所用的 JSON，目标文件须尚不存在。网页的 HTML 含内嵌的完整 JSON、绘图源码、流程图及脚本。若要在项目中替换数据，须同时更新写入文案的统计数字和示例，不能只换文件。
+
+- Pt1 有 157 个电图 ID，对应 132 个不同顶点。4,268 个顶点，8,742 个三角面，3,651 个顶点有值，617 个顶点缺值。第一个顶点的 Python 编号为 0。以 XYZ 完全相等连接，仅对当前样例验证。
+- Pt1/P1003、P1007、P1011 都位于 Python 编号 2737 的顶点。峰峰值按 WFDB 头文件增益换算，时间窗为样本 1900 到 2200，含两端。原始数据经 CARTO 滤波，作者说明只有末搏可靠。标注的时间为相对记录开始、从零计的毫秒，与地图的 LAT 参考不同。
+- 地图列名为 Voltage 和 LAT，没有把单位写入表头。网页按通行的 mV 和 ms 显示。教学插值在网格边上搜索 4 个最近的采样顶点，用 1/d² 加权。距离阈值 10 时显示 1,859 个顶点。缺值不会冒充 0。实际操作产生的消融点单独叠加，未标记治疗成败。
+- 脚本只解析选定的四条记录，不是通用解析器。全库研究请用 [WFDB](https://wfdb.readthedocs.io/) 并按患者划分。复核时将坐标重叠的记录放入同一组。
+
+## Experiments
+
+### 非接触反演
+
+mfs_demo.py 是独立的同心球模型。[Shu Meng 等的原理文章](https://doi.org/10.3389/fphys.2022.873049) 采用真实几何等条件，本例仅检验解析场的衰减与正则化敏感性。可在 Python 3.9 虚拟环境中运行。完整输出见 mfs_results.txt。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==1.26.4
+.venv/bin/python mfs_demo.py
+.venv/bin/python -c 'from mfs_demo import demo; demo(1e-4)'
+```
+
+### MAGIC-LAT
+
+[Hellar 等原论文](https://doi.org/10.1109/TBME.2022.3166447) 使用 4 人的 7 张地图。此处只用合成网格运行未经修改的 [上游核心函数](https://github.com/jenniferhellar/magic-lat/blob/5554944b6e9e1319007404c18da3d54d127e5534/magicLAT.py)，它按 GPL-3.0 发布，下载包不包含该上游文件。以下接续使用上面的虚拟环境。实测 macOS arm64、Python 3.9.6，原仓库要求 robust-laplacian 0.2.2，在该环境缺合适的预编译包，这里用 1.1.0。没有复现整篇论文的比较结果。
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/jenniferhellar/magic-lat/5554944b6e9e1319007404c18da3d54d127e5534/magicLAT.py -o magicLAT.py
+.venv/bin/python -m pip install scipy==1.13.1 robust-laplacian==1.1.0
+.venv/bin/python magic_demo.py
+```
+
+5×5 平面网格只给 16 个边界值，中央 9 个点用于评估。已知线性场下，留出点 MAE 为 0.01237 ms。只修改未测中心真值，中心从 10 变成 40 ms，预测仍为 9.9887 ms。对 −40 和 +40 ms 的分段常数场，边阈值取 50 或 100 时，MAE 为 0.04321 和 19.19300 ms。这一阈值仅用于合成示例。上游实现形成稠密矩阵后求逆，大网格使用前要重新评估内存和数值稳定性。
+
+## 署名与使用边界
+
+代码和节选数据用于非商业学习与研究，不能用于医疗决策。原始数据版权归作者，以下条款适用于使用和再分享。配套源代码、教学文字和本项目对数据的改编按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供。使用时保留署名、来源及改动说明，非商业使用且以相同方式共享。所引其他代码和原论文按各自许可使用。
+
+- Orrù M, Baldazzi G, Zirolia D, Bertagnolli L, Viola G, Solinas MG, Pani D. [Annotated dataset of post-ischemic ventricular tachycardia electrograms (ARGO), version 1.0.0](https://doi.org/10.13026/8gh2-e660). PhysioNet, 2026. [文件说明](https://physionet.org/files/argo/1.0.0/README.txt)。
+- Orrù M et al. [The ARGO dataset: annotated and delineated intracardiac electrograms of post-ischemic ventricular tachycardia](https://doi.org/10.1371/journal.pone.0350993). PLOS ONE 21(6), 2026.
+- Pollard T et al. [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z). Nature Health, 2026.
+- 数据包中的 Pt1 是节选，5 个几何和标测表格、4 组 .dat、.hea 和 .annotation_consensus 均保留原始字节。使用原站点的 SHA256SUMS.txt 逐一核验。另附原始全库 README，已更名为 README-ARGO.txt。网页截取双极波形并以 3D 网格、颜色、教学插值及 LAT 关键帧作二次展示。完整数据和各作者的其他记录应从 [PhysioNet](https://physionet.org/content/argo/1.0.0/) 获取。
