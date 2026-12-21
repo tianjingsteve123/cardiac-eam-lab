@@ -25,6 +25,12 @@ starter.py 生成 4 条记录的简例。workbench.py 使用 checksums.txt 和 s
 
 ## 工作台与外部项目
 
+[双记录对照](https://tianjingsteve123.github.io/cardiac-eam-lab/?record=71&compare=1003&window=80&map=pp#lab) · [两步传播路径](https://tianjingsteve123.github.io/cardiac-eam-lab/?view=graph&record=500&path=2737-2736-1040#lab) · [15 ms 临界实验](https://tianjingsteve123.github.io/cardiac-eam-lab/?delay=15#cycle)
+
+双记录按各自记录起点对齐，每行共用毫伏刻度。实线和虚线分别对应主记录与对照记录。用鼠标、触屏或方向键读取同一时间的电压。峰峰值之差按主记录减对照记录计算。传播图按地图 LAT 排序，路径 2737 → 2736 → 1040 的累计时间差为 6.83 ms。可复制视图链接保留当前设置。
+
+在下方实验说明指定的 OpenDGM 环境中运行 `python ring.py --sweep`，逐一比较 0–16 ms 的合成延迟。15 ms 时，网页按整数毫秒计算，3 → 4 的比值恰为 2.00 mm/ms。OpenDGM 0.5.2 存储相位时发生舍入，比值略超上限，因而剔除该边。算法剔边不能证明组织传导阻滞。
+
 - 选 P71，将时间窗从 1900–2200 ms 缩至 2010–2090 ms，峰峰值从 1.389 变为 0.453 mV。网页用同位置中位数着色，每个位置一个点。A、P、U 分别表示异常、生理、未确定。橙色区间为专家标注，红点为窗内波峰与波谷。3 条曲线分别使用自己的电压刻度。
 - 在“覆盖与定位”中选“定位偏移”。沿 X 轴平移 2 个原坐标单位，132 个位置中有 86 个的最近顶点改变。这是假设的坐标误差。[Anser EMT](https://github.com/AnserEMT) 仅用作电磁定位工程参考。
 - 在“传播图”中沿网格边用 Dijkstra 寻找间距小于 7 的 314 对位置，剔除 8 对 LAT 相等的点。按 0.20 至 2.00 的距离与时间差比值筛选，得到 197 条边、100 个关联位置。方向严格按单一 LAT 递增，必然无环。该图不能识别室速靶点。

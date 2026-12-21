@@ -15,6 +15,10 @@
     <meta property="og:image" content="https://tianjingsteve123.github.io/cardiac-eam-lab/cover.jpg" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://tianjingsteve123.github.io/cardiac-eam-lab/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006c61'/%3E%3Cpath d='M2 17h7l4-11 5 20 4-13 2 4h6' stroke='white' stroke-width='2.4' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
     <title>心脏三维电解剖标测 · 从 CARTO 到非接触反演</title>
     <style>
       :root {
@@ -1397,6 +1401,920 @@
           padding-inline: 1px;
         }
       }
+
+      :root {
+        --paper: #f6f8f6;
+        --sub: #4b646c;
+      }
+      body {
+        background: var(--paper);
+      }
+      .wrap {
+        width: min(1192px, 93vw);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        height: 56px;
+        gap: 24px;
+      }
+      header nav {
+        margin-left: auto;
+        gap: clamp(12px, 1.8vw, 25px);
+      }
+      #langSwitch,
+      .shortcuts,
+      .shortcuts > * {
+        display: flex;
+        align-items: center;
+      }
+      #langSwitch {
+        font: 600 13px var(--mono);
+        gap: 6px;
+        border-left: 1px solid #b8cdca;
+        padding: 5px 0 5px 18px;
+        text-decoration: none;
+      }
+      #langSwitch svg,
+      .shortcuts svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      main .intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 22px 0 20px;
+      }
+      main .intro .kicker {
+        margin: 0 0 4px;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+      }
+      main .intro h1 {
+        font-size: clamp(34px, 3.6vw, 46px);
+      }
+      html[lang="zh-CN"] main .intro h1 {
+        font-size: clamp(30px, 3.1vw, 40px);
+      }
+      main .intro p {
+        line-height: 1.5;
+        font-size: 16px;
+        margin: 7px 0 0;
+      }
+      .shortcuts {
+        gap: 9px;
+      }
+      .shortcuts > * {
+        color: #15514f;
+        padding: 10px 13px;
+        gap: 7px;
+        border: 1px solid #c6d8d3;
+        border-radius: 7px;
+        background: #fff;
+        line-height: 1.3;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .shortcuts > .cycleLink {
+        color: #fff;
+        background: #096e64;
+        border-color: transparent;
+      }
+      .shortcuts > *:hover {
+        background: #e2efea;
+      }
+      .shortcuts > .cycleLink:hover {
+        background: #04564d;
+      }
+      #lab {
+        grid-template-columns: minmax(0, 1.34fr) minmax(410px, 1fr);
+        border-radius: 14px;
+        box-shadow: 0 9px 26px #0e302f0d;
+      }
+      #lab [hidden] {
+        display: none !important;
+      }
+      #lab .screen {
+        background: radial-gradient(ellipse at 46% 47%, #1c4255, #081b29 88%);
+        padding: 16px 20px;
+      }
+      #lab .plot {
+        margin-block: 3px 5px;
+        background-image: radial-gradient(circle, #a0d7ea21 0.85px, transparent 1px);
+        background-size: 22px 22px;
+        background-position: center;
+      }
+      #lab .side {
+        padding: 16px 20px 14px;
+      }
+      #lab #meta {
+        margin-top: 9px;
+      }
+      #lab #meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      #lab #meta span:before {
+        content: "";
+        background: #62d6b9;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      #lab .bar #zoom {
+        background: #21404d;
+        color: #deedeb;
+        border: 1px solid #52727b;
+      }
+      #lab .bar #zoom[aria-pressed="true"],
+      #lab .bar #zoom:hover {
+        color: #113e44;
+        background: #d6eeea;
+      }
+      #lab #legend .strip {
+        position: relative;
+        overflow: visible;
+        max-width: 235px;
+      }
+      #lab #legend .colorTick {
+        position: absolute;
+        top: 50%;
+        width: 4px;
+        height: 15px;
+        background: #fff;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 1px #0b2231;
+        border-radius: 2px;
+        margin: 0;
+      }
+      #lab #siteTip {
+        position: absolute;
+        pointer-events: none;
+        max-width: 95%;
+        padding: 7px 10px;
+        font: 12px/1.5 var(--mono);
+        background: #081b2bf5;
+        color: #e1fffb;
+        border-radius: 6px;
+        border: 1px solid #97bebfa6;
+        white-space: pre-line;
+      }
+      #lab #record,
+      #lab #reference {
+        font: 600 14px var(--mono);
+      }
+      #lab .pickrow {
+        margin: 10px 0;
+      }
+      #lab .matrix {
+        padding: 8px 0;
+        line-height: 1.5;
+      }
+      #lab .matrix strong {
+        font-size: 16px;
+      }
+      #lab #siblings {
+        margin: 8px 0 0;
+        gap: 6px;
+      }
+      #lab #signals #siblings button {
+        font: 600 12px var(--mono);
+        padding: 7px 10px;
+      }
+      #lab #signals #siblings button[aria-pressed="true"] {
+        color: white;
+        background: #184955;
+      }
+      #lab #overlay {
+        padding: 0 0 6px;
+        margin-top: 7px;
+        border-block: 1px solid var(--line);
+      }
+      #lab #overlay .pickrow {
+        font-size: 13px;
+        margin: 6px 0;
+      }
+      #lab #overlay .pickrow label,
+      #lab #reference {
+        color: #6f379f;
+      }
+      #lab #overlay .pickrow button,
+      #lab #reference {
+        font-size: 13px;
+        padding: 7px;
+      }
+      #lab .compared b,
+      #lab .compared output {
+        font: 600 12px/1.4 var(--mono);
+      }
+      #primaryPP {
+        color: var(--sea);
+      }
+      #referencePP {
+        color: #753caa;
+      }
+      .compared b:before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        margin-right: 5px;
+        vertical-align: middle;
+        border-top: 2px solid currentColor;
+      }
+      #referencePP:before {
+        border-top-style: dashed;
+      }
+      #probe {
+        border-radius: 6px;
+      }
+      #probe:focus-visible {
+        outline: 2px solid #a35610;
+        outline-offset: 3px;
+      }
+      #lab #waves {
+        touch-action: pan-y;
+        cursor: crosshair;
+        user-select: none;
+        display: block;
+        margin: 7px 0 3px;
+        max-height: 222px;
+      }
+      #readout {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        font: 600 12px/1.6 var(--mono);
+        white-space: nowrap;
+        color: #254454;
+        background: #f0f5f5;
+        padding: 5px 9px;
+        border-radius: 5px;
+      }
+      #probeBip {
+        color: #00675e;
+      }
+      #probeUni {
+        color: #3256a2;
+      }
+      #probeLead {
+        color: #884605;
+      }
+      #lab .classification {
+        margin: 8px 0 0;
+        line-height: 1.4;
+      }
+      #lab #waveinfo {
+        line-height: 1.45;
+        min-height: 2.9em;
+      }
+      #lab .windowLine {
+        margin-top: 9px;
+        justify-content: flex-start;
+        gap: 5px 9px;
+        font-size: 13px;
+      }
+      #lab #windowPresets {
+        margin-left: auto;
+        padding: 2px;
+        gap: 2px;
+      }
+      #lab #windowPresets button {
+        padding: 5px 8px;
+        line-height: 1.25;
+        font: 12px var(--mono);
+      }
+      #lab #windowPresets button[aria-pressed="true"] {
+        background: #fff;
+        color: #00574e;
+        box-shadow: 0 1px 3px #283b4430;
+      }
+      #lab #window {
+        margin: 2px 0 0;
+        display: block;
+      }
+      #lab .actions {
+        margin: 8px 0;
+      }
+      #lab #windowNote {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      #lab #signals #recompute[aria-pressed="true"] {
+        background: #164456;
+        color: #fff;
+      }
+      #lab .side,
+      .side .radio button,
+      #lab .pickrow select,
+      #lab #timebar input {
+        min-width: 0;
+      }
+      #lab .side > div {
+        min-width: 0;
+      }
+      #lab #timebar input {
+        margin: 0;
+      }
+      #tools .studyLinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        align-items: center;
+        font-size: 14px;
+        margin-bottom: 1.7em;
+      }
+      #tools .studyLinks button {
+        background: #e0efea;
+        color: #075b51;
+      }
+      #cycle {
+        scroll-margin-top: 16px;
+      }
+      #tools .steps {
+        margin-bottom: 14px;
+      }
+      @media (max-width: 1050px) {
+        header .wrap {
+          gap: 16px;
+        }
+        header nav {
+          gap: 14px;
+        }
+        #langSwitch {
+          padding-left: 12px;
+        }
+        main .intro p {
+          font-size: 15px;
+        }
+        .shortcuts {
+          gap: 6px;
+        }
+        .shortcuts > * {
+          font-size: 13px;
+          padding: 9px;
+        }
+        #lab .matrix strong {
+          font-size: 15px;
+        }
+        #lab .side,
+        #lab .screen {
+          padding: 15px;
+        }
+        #lab {
+          grid-template-columns: minmax(0, 1.16fr) minmax(364px, 1fr);
+        }
+        #lab #readout {
+          font-size: 11px;
+          padding: 5px;
+        }
+        #lab .windowLine {
+          font-size: 12px;
+          gap: 4px 6px;
+        }
+        #lab #windowPresets button {
+          padding: 6px;
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 930px) {
+        header .wrap {
+          gap: 12px;
+        }
+        header nav {
+          font-size: 13px;
+          gap: 10px;
+        }
+        main .intro {
+          margin: 16px 0;
+          align-items: start;
+          flex-direction: column;
+          gap: 10px;
+        }
+        #lab .screen {
+          padding: 12px;
+        }
+        #lab .matrix strong {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 810px) {
+        .wrap {
+          width: min(94vw, 670px);
+        }
+        header .wrap {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 4px 12px;
+          height: auto;
+          padding: 9px 0;
+        }
+        header nav {
+          grid-row: 2;
+          grid-column: 1/-1;
+          margin: 0;
+          justify-content: space-between;
+          font-size: 13px;
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        #langSwitch {
+          border: 0;
+          padding: 6px;
+        }
+        main .intro {
+          margin: 16px 0;
+        }
+        main .intro h1 {
+          font-size: clamp(29px, 7.7vw, 36px);
+        }
+        html[lang="zh-CN"] main .intro h1 {
+          font-size: clamp(23px, 6.45vw, 32px);
+        }
+        main .intro .kicker {
+          font-size: 11px;
+        }
+        main .intro p {
+          font-size: 14px;
+          margin-top: 5px;
+        }
+        .shortcuts > * {
+          padding: 8px 10px;
+          gap: 5px;
+          font-size: 13px;
+        }
+        #lab {
+          display: block;
+        }
+        #lab .side,
+        #lab .screen {
+          padding: 14px;
+        }
+        #lab .plot {
+          height: clamp(261px, 70vw, 405px);
+        }
+        #lab #waves {
+          max-height: none;
+        }
+        #lab #windowPresets button {
+          padding: 8px 7px;
+        }
+        #lab #signals #siblings button {
+          padding: 9px 10px;
+        }
+        #lab #reference,
+        #lab #record {
+          font-size: 16px;
+        }
+        #lab #readout {
+          font-size: clamp(10px, 2.85vw, 13px);
+        }
+        #lab #timebar {
+          display: flex;
+        }
+      }
+      @media (max-width: 420px) {
+        #lab .side,
+        #lab .screen {
+          padding: 12px;
+        }
+        #lab .matrix strong {
+          font-size: 13px;
+        }
+        #lab #waveinfo {
+          min-height: 0;
+        }
+        #lab #signals #siblings button {
+          font-size: 12px;
+          padding: 9px 8px;
+        }
+        #lab .windowLine {
+          gap: 5px;
+        }
+        #lab #windowPresets button {
+          padding: 8px 5px;
+          font-size: 11px;
+        }
+        #lab .classification b,
+        #lab .classification #pp {
+          font-size: 12px;
+        }
+        #lab #probe #readout {
+          font-size: 10.5px;
+          letter-spacing: -0.025em;
+        }
+        .shortcuts {
+          width: 100%;
+          gap: 6px;
+        }
+        .shortcuts > * {
+          flex: 1;
+          padding: 9px 4px;
+          justify-content: center;
+          font-size: 12px;
+        }
+        .shortcuts svg {
+          width: 15px;
+          height: 15px;
+        }
+      }
+      @media (max-width: 365px) {
+        header nav {
+          font-size: 11px;
+        }
+        #lab .side,
+        #lab .screen {
+          padding: 10px;
+        }
+        #lab #signals #siblings button {
+          font-size: 11px;
+          padding: 9px 5px;
+        }
+        #lab .matrix strong {
+          font-size: 12px;
+        }
+        #lab #readout {
+          padding: 5px 4px;
+        }
+        #lab #probe #readout {
+          font-size: 10px;
+          letter-spacing: -0.04em;
+        }
+        #lab #windowPresets button {
+          padding: 7px 4px;
+          font-size: 10px;
+        }
+        #lab .windowLine {
+          font-size: 11px;
+        }
+        .shortcuts > * {
+          font-size: 11px;
+          gap: 3px;
+        }
+      }
+      #tools #ringhead #copyRing {
+        margin-left: auto;
+        flex: 0 0 auto;
+        color: var(--sea);
+        font-size: 13px;
+        padding: 6px 10px;
+        background: white;
+      }
+      #tools #ringhead #copyRing:hover {
+        background: #c8e7df;
+      }
+      #lab .screen .bar button#zoom[aria-pressed="false"] {
+        color: #e0f3ee;
+        background: #203e4b;
+      }
+      #lab .screen .bar button#zoom:hover {
+        background: #345867;
+      }
+      #lab #probe #readout,
+      #lab #probe #referenceReadout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr 1.15fr 1fr;
+        gap: 3px;
+      }
+      #probe #readout span:not(:first-child),
+      #probe #referenceReadout span:not(:first-child) {
+        text-align: right;
+      }
+      #referenceReadout {
+        font: 600 12px/1.6 var(--mono);
+        padding: 4px 9px;
+        white-space: nowrap;
+        background: #f4f0fb;
+        color: #69349a;
+        border-radius: 5px;
+        margin-top: 2px;
+      }
+      @media (max-width: 1050px) {
+        #referenceReadout {
+          font-size: 11px;
+          padding: 5px;
+        }
+      }
+      @media (max-width: 810px) {
+        #referenceReadout {
+          font-size: clamp(10px, 2.85vw, 13px);
+        }
+      }
+      @media (max-width: 420px) {
+        #lab #probe #referenceReadout {
+          font-size: 10.5px;
+          letter-spacing: -0.025em;
+        }
+      }
+      @media (max-width: 365px) {
+        #lab #probe #referenceReadout {
+          font-size: 10px;
+          letter-spacing: -0.04em;
+          padding: 5px 4px;
+        }
+      }
+      @media (max-width: 420px) {
+        #lab #waves g {
+          font-size: 12.6px;
+        }
+      }
+
+      #lab #network .stats {
+        margin: 11px 0 6px;
+      }
+      #lab #network .stats b {
+        font-size: 25px;
+      }
+      #lab #network #graphUnits {
+        margin-top: -4px;
+      }
+      #lab #network #graphHistory {
+        border-block: 1px solid var(--line);
+        margin: 10px 0 8px;
+        padding: 8px 0 6px;
+      }
+      #lab #network #graphHistory .pair {
+        font-size: 13px;
+      }
+      #totalLAT {
+        font: 600 13px var(--mono);
+        color: var(--sea);
+      }
+      #lab #network #graphHistory button {
+        padding: 6px 9px;
+        font-size: 13px;
+      }
+      #lab #network #graphRoute {
+        font: 13px/1.3 var(--mono);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 7px;
+        padding: 4px 0 1px;
+      }
+      #lab #network #graphRoute button,
+      #lab #network #graphRoute strong {
+        display: inline-block;
+        font: 600 13px/1.3 var(--mono);
+        padding: 6px 7px;
+        border-radius: 5px;
+      }
+      #lab #network #graphRoute strong {
+        color: #fff;
+        background: #184956;
+      }
+      #lab #network #graphNotice:not(:empty) {
+        margin-top: 4px;
+        color: #8e431d;
+      }
+      #lab #network #graphHead {
+        margin: 0 0 4px;
+      }
+      #lab #network #neighbors {
+        max-height: 158px;
+        scrollbar-width: thin;
+        scroll-snap-type: y proximity;
+      }
+      #lab #network #neighbors button {
+        font-size: 13px;
+        min-height: 38px;
+        white-space: normal;
+      }
+      #lab #network #neighbors button:is(.outbound, .inbound) {
+        display: grid;
+        min-height: 50px;
+        scroll-snap-align: start;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 3px 5px;
+        padding: 7px 10px;
+        font: 13px/1.28 var(--mono);
+      }
+      #lab #network #neighbors button.inbound {
+        background: #edf2f6;
+        color: #30566a;
+      }
+      #lab #network #neighbors button.inbound:hover {
+        background: #d7e6ed;
+      }
+      #lab #network #neighbors button span:first-of-type {
+        text-align: right;
+        white-space: nowrap;
+      }
+      #lab #network #neighbors button span:last-of-type {
+        grid-column: 1/-1;
+        font-size: 12px;
+        color: #466268;
+      }
+      #lab #network #neighbors button:focus-visible,
+      #lab #network #graphRoute button:focus-visible {
+        outline-offset: -2px;
+        outline: 2px solid #985017;
+      }
+      #lab #network p.note {
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 10px 0;
+      }
+      @media (max-width: 810px) {
+        #lab #network #graphHistory button {
+          min-height: 34px;
+        }
+      }
+      @media (max-width: 365px) {
+        #lab #network #graphHistory .pair,
+        #lab #network #graphHead,
+        #lab #network #totalLAT {
+          font-size: 12px;
+        }
+        #lab #network #graphHistory button {
+          padding-inline: 7px;
+          font-size: 12px;
+        }
+        #lab #network #neighbors button:is(.outbound, .inbound) {
+          font-size: 12px;
+          padding-inline: 7px;
+        }
+      }
+
+      #tools .experiment {
+        grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+        gap: 12px 36px;
+        padding: 18px 26px 24px;
+      }
+      #ringhead {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        align-items: center;
+        border-bottom: 1px solid #c5dad4;
+        padding-bottom: 10px;
+        font-size: 13px;
+      }
+      #ringhead .kicker {
+        margin: 0;
+      }
+      #tools .ring-stage {
+        width: 100%;
+        max-width: 305px;
+        margin: auto;
+      }
+      #tools #ringplot {
+        margin: 0 auto 8px;
+        max-width: 292px;
+        font-family: var(--mono);
+      }
+      #tools .ring-controls {
+        display: flex;
+        gap: 6px;
+      }
+      #tools .ring-controls button {
+        min-height: 38px;
+        margin: 0;
+        padding: 7px;
+      }
+      #tools .ring-controls button:not(.go) {
+        background: #fff;
+        color: var(--sea);
+        border: 1px solid #b4cbc5;
+      }
+      #tools .ring-controls button:hover:not(.go):enabled {
+        background: #d3e7e0;
+      }
+      #ringprogress {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      #tools .ring-settings {
+        align-self: start;
+        padding: 5px 0 0;
+      }
+      #tools .ring-settings .pair {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      #ringvalue {
+        color: #944325;
+      }
+      #tools #ringdelay {
+        display: block;
+        min-height: 30px;
+        margin: 3px 0;
+      }
+      #tools #ringbuttons {
+        max-width: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #tools #ringbuttons button {
+        min-height: 36px;
+        padding-inline: 3px;
+      }
+      #tools #ringbuttons button:hover:not([aria-pressed="true"]) {
+        background: #e7f2ee;
+      }
+      #tools .experiment #ringstatus {
+        margin: 14px 0 9px;
+        color: var(--sea);
+      }
+      #tools .experiment[data-open] #ringstatus,
+      #tools .experiment[data-open] .ring-metrics :nth-last-child(-n + 3) {
+        color: #983917;
+        font-weight: 600;
+      }
+      #tools .ring-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.6fr;
+        font: 14px/1.5 var(--mono);
+        border-block: 1px solid #bcd3cd;
+        padding: 6px 0;
+        gap: 4px;
+        text-align: right;
+      }
+      #tools .ring-metrics :nth-child(3n + 1) {
+        text-align: left;
+      }
+      #tools .ring-metrics :nth-child(-n + 3) {
+        font-size: 12px;
+        color: #46646a;
+      }
+      #tools .experiment #ringexplain {
+        margin: 9px 0 0;
+        font-size: 14px;
+        min-height: 4.8em;
+      }
+      @media (max-width: 720px) {
+        #tools .experiment {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 14px 16px;
+          gap: 10px;
+        }
+        #tools #ringplot {
+          max-width: 250px;
+        }
+        #tools .ring-settings {
+          border-top: 1px solid #c5dad4;
+          padding-top: 12px;
+        }
+        #tools #ringbuttons button {
+          font-size: 13px;
+        }
+        #tools .ring-metrics {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        #tools .experiment {
+          padding: 12px;
+        }
+        #tools #ringbuttons button {
+          font-size: 12px;
+        }
+        #tools .ring-metrics {
+          font-size: 12px;
+        }
+        #tools #ringhead .kicker {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 440px) {
+        #ringtitle span {
+          display: block;
+          font-size: 11px;
+          letter-spacing: 0;
+        }
+        #tools #ringhead .kicker {
+          font-size: 11px;
+        }
+        #tools #ringhead {
+          gap: 4px;
+        }
+        #tools #ringhead #copyRing {
+          font-size: 12px;
+          padding: 7px;
+        }
+      }
+      @media (max-width: 365px) {
+        #tools #ringhead .kicker {
+          letter-spacing: 0;
+        }
+        #tools #ringhead a {
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body id="top">
@@ -1415,19 +2333,48 @@
         >
         <nav>
           <a href="#principles">原理</a><a href="#tools">实验</a><a href="#products">产品体系</a
-          ><a href="#auckland">奥克兰大学</a><a href="#papers">论文</a><a href="#code">代码与数据</a
-          ><a href="cardiac-eam.pdf">PDF</a>
+          ><a href="#auckland">奥克兰大学</a><a href="#papers">论文</a><a href="#code">代码与数据</a>
         </nav>
+        <a
+          id="langSwitch"
+          hreflang="en"
+          href="https://tianjingsteve123.github.io/demos/cardiac-eam/"
+          aria-label="切换至英文版"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" />
+            <ellipse cx="10" cy="10" rx="3.5" ry="8" />
+            <path d="M2 10h16" />
+          </svg>
+          EN
+        </a>
       </div>
     </header>
     <main class="wrap">
       <div class="intro">
-        <div class="kicker">ELECTROANATOMIC MAPPING　 /　 2026.12.19</div>
-        <h1><span class="desktop-only">心脏</span>三维标测，颜色从哪里来？</h1>
-        <p>
-          从强生 CARTO 3 的一例左心室地图出发，查看 132 个位置的 157
-          条记录。点选采样点，拖动测量窗，再切换到传播图追踪相邻信号。
-        </p>
+        <div>
+          <div class="kicker">BIOSENSE WEBSTER &nbsp;/&nbsp; CARTO 3</div>
+          <h1><span class="desktop-only">心脏</span>三维标测，颜色从哪里来？</h1>
+          <p>点选左心室的 132 个采样位置，对照 157 条电图，追踪激动顺序。</p>
+        </div>
+        <div class="shortcuts">
+          <a href="#cycle" class="cycleLink">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a7 7 0 1 1-1 6M4 2v5h5" /></svg>
+            折返实验
+          </a>
+          <a href="cardiac-eam.pdf">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h6l4 4v12H5zM11 2v5h4M8 11h4M8 14h4" /></svg>
+            9 页 PDF
+          </a>
+          <button type="button" id="copyView">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="m8 12 4-4m-1.5-3 1.6-1.6a3.3 3.3 0 0 1 4.6 4.7L14 11a3.3 3.3 0 0 1-4.6 0m.1 4L8 16.6A3.3 3.3 0 1 1 3.3 12L6 9a3.3 3.3 0 0 1 4.6 0"
+              />
+            </svg>
+            <span role="status">复制视图</span>
+          </button>
+        </div>
       </div>
       <div class="lab" id="lab" role="region" aria-label="CARTO 3 研究工作台">
         <div class="screen">
@@ -1441,6 +2388,7 @@
           <div id="meta"></div>
           <div class="plot">
             <canvas id="model" tabindex="0" aria-label="拖动或用方向键旋转。点选采样点查看波形。"></canvas>
+            <div id="siteTip" hidden></div>
             <div id="occluded" hidden>当前点被遮挡，可点“定位”。</div>
           </div>
           <div id="timebar" hidden>
@@ -1477,24 +2425,57 @@
           </div>
           <div id="signals">
             <div id="siblings" class="pickrow"></div>
-            <svg
-              id="waves"
-              role="img"
-              viewBox="0 0 400 205"
-              aria-label="同步心内电图与体表心电，单位毫伏、毫秒"
+            <div id="overlay" hidden>
+              <div class="pickrow">
+                <label for="reference">叠加</label>
+                <select id="reference"></select>
+                <button id="swap">互换</button>
+                <button id="dismiss">关闭</button>
+              </div>
+              <div class="pair compared">
+                <b id="primaryPP"></b><b id="referencePP"></b><output id="deltaPP"></output>
+              </div>
+            </div>
+            <div
+              id="probe"
+              role="slider"
+              tabindex="0"
+              aria-label="波形游标，按方向键逐毫秒查看记录起点后的采样值。"
+              aria-valuemin="1900"
+              aria-valuemax="2200"
+              aria-valuenow="2050"
               aria-describedby="waveinfo"
-            ></svg>
-            <div class="pair"><b id="cls"></b><output id="pp"></output></div>
+            >
+              <svg
+                id="waves"
+                viewBox="0 0 440 202"
+                role="img"
+                aria-label="双极、单极与体表 II 导联，纵轴毫伏、横轴毫秒"
+              ></svg>
+              <div id="readout" aria-hidden="true">
+                <span id="probeTime"></span><span id="probeBip"></span><span id="probeUni"></span
+                ><span id="probeLead"></span>
+              </div>
+              <div id="referenceReadout" hidden aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="pair classification"><b id="cls"></b><output id="pp"></output></div>
             <div id="waveinfo" class="note"></div>
-            <div class="pair" style="margin-top: 10px">
-              <label for="window">双极测量窗</label><output for="window" id="span"></output>
+            <div class="pair windowLine">
+              <label for="window">双极测量窗</label>
+              <output for="window" id="span"></output>
+              <div id="windowPresets" class="radio" role="group" aria-label="测量窗宽度">
+                <button>80 ms</button><button>300 ms</button>
+              </div>
             </div>
             <input id="window" type="range" min="10" max="150" step="5" value="150" />
             <div class="actions">
-              <button id="recompute" class="go">绘制峰峰值</button><button id="compare">对比 P1003</button>
+              <button id="recompute" class="go">绘制峰峰值</button><button id="compare">对照 P71</button>
             </div>
             <div id="windowNote" class="note"></div>
           </div>
+
           <div id="surface" hidden>
             <div class="radio" id="mode" role="group" aria-label="数据来源">
               <button>数据集原图</button><button>教学插值</button><button>定位偏移</button>
@@ -1535,13 +2516,29 @@
           <div id="network" hidden>
             <div class="stats"><b id="edgeCount"></b><span id="edgeInfo"></span></div>
             <div class="pair"><label for="cut">距离 / ΔLAT 下限</label><output id="gate" for="cut"></output></div>
-            <input type="range" id="cut" min="0.02" step="0.01" max="1.5" value="0.20" />
-            <div class="pair note"><span>原坐标单位 / ms</span><span>上限 2.00</span></div>
-            <p id="neighborhood"></p>
-            <div id="neighbors"></div>
+            <input
+              type="range"
+              id="cut"
+              min="0.02"
+              step="0.01"
+              max="1.5"
+              value="0.20"
+              aria-describedby="graphUnits"
+            />
+            <div class="pair note" id="graphUnits"><span>原坐标单位 / ms</span><span>上限 2.00</span></div>
+            <div id="graphHistory">
+              <div class="pair">
+                <span aria-live="polite" aria-atomic="true">路径 · ΣΔLAT <b id="totalLAT"></b></span>
+                <div><button id="graphBack">退一步</button> <button id="graphClear">清空</button></div>
+              </div>
+              <div id="graphRoute" role="group" aria-label="按访问顺序排列的顶点"></div>
+              <div class="note" id="graphNotice" role="status"></div>
+            </div>
+            <div class="pair note" id="graphHead"><b id="neighborhood"></b><span>距离 ÷ ΔLAT (ms)</span></div>
+            <div id="neighbors" role="group" aria-labelledby="neighborhood"></div>
             <p class="note">
-              仅连接沿网格距离小于 7 的采样位置，箭头从早指向晚。每点只有一个
-              LAT，严格递增的图必然无环。阈值仅供演示。
+              沿出边前进，或沿入边回溯。仅连接沿网格相距不足 7 个单位的点。每点只有一个
+              LAT，按激动时间递增连边必然无环。
             </p>
             <div class="actions">
               <button id="seeSignal" class="go">查看该点电图</button><a href="#cycle">折返对照实验 ↓</a>
@@ -1559,7 +2556,7 @@
           <div class="kicker">CARTO 3 &nbsp;/&nbsp; 工程实验</div>
           <h2>从导管坐标到传播图</h2>
           <p>
-            CARTO 3
+            强生 Biosense Webster 的 CARTO 3
             把导管位置、心内电图和心拍参考对齐到一张图上。下面用四个研究项目检查其中不同环节。各自使用独立的输入与假设，不能当作
             CARTO 内部模块。
           </p>
@@ -1567,6 +2564,10 @@
             <div><b>01　定位</b>Anser EMT · 传感器位姿</div>
             <div><b>02　信号</b>OpenEP · 点位与时序</div>
             <div><b>03　判读</b>OpenDGM · 有向连接</div>
+          </div>
+          <div class="studyLinks">
+            <button id="pairDemo">对照 P71 和 P1003 ↑</button><a href="#cycle">试验折返环路 ↓</a>
+            <a href="starter.zip" download>代码与数据 ↓</a>
           </div>
           <h3>一个信号该落在哪个点？</h3>
           <p>
@@ -1621,28 +2622,52 @@
             <a href="https://pypi.org/project/opendgm/0.5.2/">0.5.2</a> 的有向图与环路搜索。正八边形边长 10
             mm，周期 160 ms，仅连接间距小于 12 mm 的点，比值范围为 0.2–2 mm/ms。
           </p>
-          <div class="experiment">
-            <svg
-              id="ringplot"
-              viewBox="0 0 308 282"
-              role="img"
-              aria-label="合成八点环，外圈为激动时间，单位毫秒"
-              aria-describedby="ringstatus ringexplain"
-            ></svg>
-            <div>
-              <div class="kicker">合成对照 · ms</div>
-              <div class="radio" id="ringbuttons" aria-label="3 号点激动时间" role="group">
-                <button>基线</button><button>3 号延后 16 ms</button>
-              </div>
-              <p id="ringstatus" aria-live="polite"></p>
-              <p id="ringexplain"></p>
+          <div class="experiment" role="region" aria-labelledby="ringtitle">
+            <div id="ringhead">
+              <div id="ringtitle" class="kicker">合成八点环<span> · 160 ms</span></div>
+              <button id="copyRing"><span role="status">复制链接</span></button>
               <a href="ring.py" download>ring.py ↓</a>
+            </div>
+            <div class="ring-stage">
+              <svg
+                id="ringplot"
+                viewBox="0 0 310 290"
+                role="img"
+                aria-label="合成八点环，外圈为激动时间，单位毫秒。"
+                aria-describedby="ringstatus ringexplain"
+              ></svg>
+              <div class="ring-controls">
+                <button class="go" id="ringplay">播放</button>
+                <button id="ringstep">单步</button>
+                <button id="ringreset">回到起点</button>
+              </div>
+              <span id="ringprogress" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div class="ring-settings">
+              <div class="pair">
+                <label for="ringdelay">3 号点延迟</label>
+                <output id="ringvalue" for="ringdelay"></output>
+              </div>
+              <input type="range" id="ringdelay" min="0" max="16" step="1" value="0" />
+              <div class="radio" id="ringbuttons" aria-label="延迟预设" role="group">
+                <button data-delay="0">基线</button>
+                <button data-delay="15">临界 +15</button>
+                <button data-delay="16">+16 ms</button>
+              </div>
+              <p id="ringstatus" aria-live="polite" aria-atomic="true"></p>
+              <div class="ring-metrics">
+                <span>边</span><span>Δt</span><span>10 mm / Δt</span> <b>2 → 3</b><span id="ringInTime"></span
+                ><span id="ringInRate"></span> <b>3 → 4</b><span id="ringOutTime"></span
+                ><span id="ringOutRate"></span>
+              </div>
+              <p id="ringexplain"></p>
             </div>
           </div>
           <p class="note">
-            浏览器按上述规则重算两个状态。下载的脚本调用 DirectedGraphMapping 和
-            CycleSearch，两组结果与网页一致。合成环不代表患者室速环路。
+            网页按整数毫秒计算。 <a href="experiments.md">OpenDGM 复现实验</a> 在 0 和 16 ms 时得到相同结果。试试
+            +15 ms，观察舍入对结果的影响。图中少一条边不能证明组织传导阻滞。合成环未使用 ARGO 患者记录。
           </p>
+
           <h3>左室数据能直接做心房模型吗？</h3>
           <p>
             <a href="https://github.com/KIT-IBT/AugmentA">AugmentA</a>
@@ -1657,7 +2682,7 @@
             <a href="https://github.com/KIT-IBT/AugmentA/blob/main/LICENSE.md">非商业许可</a> ·
             <a href="atrial_check.py" download>atrial_check.py</a>
           </p>
-          <h3>重建工作台数据</h3>
+          <h3 id="reproduce">重建工作台数据</h3>
           <p>
             完整包提供 Pt1 全部 157 条记录、共识标注、五张表和 Python 示例。解压后用 Python 3.9
             或以上版本即可离线运行 ARGO 实验，无需第三方库。
@@ -1677,7 +2702,7 @@ python3 -m unittest test_workbench</code></pre>
             <pre><code>python3 atrial_check.py
 uv venv --python 3.12.13 .ring
 uv pip install --python .ring/bin/python -r ring-requirements.txt
-.ring/bin/python ring.py
+.ring/bin/python ring.py --sweep
 
 rev=367fd7c083d0b263e55865e05345e44a33f7b9ca
 curl -fsSL "https://codeload.github.com/openep/openep-py/zip/$rev" -o openep.zip
@@ -2657,6 +3682,8 @@ wall = B @ q
         );
       }
       function choose(s, focus = true) {
+        if (graphVisits.length && graphVisits.at(-1).vertex !== s.vertex) clearGraphTrail();
+        if (s === reference) reference = selected;
         selected = s;
         if (focus) focusPoint();
         if (measure === 3) {
@@ -2678,6 +3705,7 @@ wall = B @ q
       }
       group("measure", (i) => {
         if (view === 2 || mode === 2) openView(0);
+        if (i === 2 && mode === 1) mode = 0;
         measure = i;
         recalc = false;
         if (i === 3) {
@@ -2685,7 +3713,9 @@ wall = B @ q
           if (!motion.matches) toggle(true);
         }
       });
-      group("view", openView);
+      group("view", (i) => {
+        if (i !== view) openView(i);
+      });
       group("mode", (i) => {
         mode = i;
         recalc = false;
@@ -2704,12 +3734,14 @@ wall = B @ q
       $("locate").onclick = () => {
         focusPoint();
         queueDraw();
+        canvas.scrollIntoView({ block: "nearest" });
       };
       $("jump").onclick = () => {
         toggle(false);
         openView(0);
         measure = 3;
         choose(selected);
+        $("timebar").scrollIntoView({ block: "nearest" });
       };
       $("try").onclick = () => $("mode").children[1].click();
       $("seeSignal").onclick = () => {
@@ -2745,6 +3777,9 @@ wall = B @ q
         update();
       };
       function jumpTo(i, m = 0) {
+        clearGraphTrail();
+        reference = null;
+        sample = 150;
         toggle(false);
         openView(i);
         mode = m;
@@ -2768,16 +3803,13 @@ wall = B @ q
         choose(byId.get(1003));
         $("lab").scrollIntoView({ block: "start" });
       }
-      $("compare").onclick = () => {
-        openView(0);
-        measure = 0;
-        toggle(false);
-        choose(byId.get(selected.pid === 71 ? 1003 : 71));
-      };
       document
         .querySelectorAll("[data-show]")
         .forEach((btn) => (btn.onclick = () => jumpTo(+btn.dataset.show, +btn.dataset.mode || 0)));
       function reset() {
+        clearGraphTrail();
+        reference = null;
+        sample = 150;
         toggle(false);
         openView(0);
         measure = 0;
@@ -2810,93 +3842,6 @@ wall = B @ q
         b.onclick = fn;
         if (active) b.setAttribute("aria-pressed", "true");
         parent.append(b);
-      }
-      function trace() {
-        const s = selected,
-          records = groups.get(s.vertex);
-        $("compare").textContent = "对照 P" + (s.pid === 71 ? 1003 : 71);
-        const peers = $("siblings");
-        peers.replaceChildren();
-        peers.append(records.length > 1 ? "同一位置" : "对照记录");
-        for (const alt of records.length > 1 ? records : [byId.get(71), byId.get(1003)]) {
-          smallButton(peers, "P" + alt.pid, () => choose(alt), s.pid === alt.pid);
-        }
-        const X = (i) => 54 + i * 1.11;
-        let g = '<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#486477">';
-        const l = X(150 - half),
-          r = X(150 + half);
-        g += '<rect x="' + l + '" y="3" width="' + (r - l) + '" height="177" rx="3" fill="#e2f3ef"/>';
-        if (s.bounds)
-          g +=
-            '<rect x="' +
-            X(s.bounds[0] - 1900) +
-            '" y="4" width="' +
-            1.11 * (s.bounds[1] - s.bounds[0]) +
-            '" height="57" fill="#ffdfa8"/>';
-        for (let i = 0; i <= 300; i += 50)
-          g +=
-            '<path d="M' +
-            X(i) +
-            ' 3V180" stroke="#bcd4d6" stroke-dasharray="2 3"/><text x="' +
-            X(i) +
-            '" y="196" text-anchor="middle">' +
-            (1900 + i) +
-            "</text>";
-        for (const [j, [arr, name, stroke]] of [
-          [s.trace, "双极", "#006c61"],
-          [s.uni, "单极", "#3559a2"],
-          [s.lead, "ECG II", "#966223"],
-        ].entries()) {
-          const peak = Math.max(0.01, ...arr.map(Math.abs)),
-            scale = 26 / peak,
-            y = 32 + 60 * j;
-          g +=
-            '<text x="1" y="' +
-            (y - 3) +
-            '" font-weight="600" fill="' +
-            stroke +
-            '">' +
-            name +
-            '</text><text x="1" y="' +
-            (y + 12) +
-            '">±' +
-            peak.toFixed(2) +
-            '</text><path d="M54 ' +
-            y +
-            'h333" stroke="#b1c7ca"/>';
-          g +=
-            '<polyline stroke="' +
-            stroke +
-            '" fill="none" stroke-linejoin="round" stroke-width="1.55" points="' +
-            arr.map((v, i) => X(i).toFixed(1) + "," + (y - v * scale).toFixed(1)).join(" ") +
-            '"/>';
-          if (!j) {
-            const samples = arr.slice(150 - half, 151 + half);
-            for (const extreme of [Math.min(...samples), Math.max(...samples)])
-              g +=
-                '<circle fill="#a3341d" stroke="white" cx="' +
-                X(150 - half + samples.indexOf(extreme)) +
-                '" cy="' +
-                (y - extreme * scale) +
-                '" r="3.4"/>';
-          }
-        }
-        $("waves").innerHTML = g + "</g>";
-        $("pp").textContent = amplitude(s).toFixed(3) + " mV 峰峰值";
-        $("cls").textContent = { P: "生理电位", A: "异常心室电位", U: "未确定" }[s.label];
-        $("waveinfo").textContent =
-          s.channel +
-          " · " +
-          s.uniName +
-          " · 1 kHz. " +
-          (s.bounds ? "专家标注 " + s.bounds.join("–") + " ms. " : "") +
-          "各行独立量程，单位 mV。横轴从记录起点计时。";
-        $("span").textContent = 2050 - half + "–" + (2050 + half) + " ms";
-        $("recompute").textContent = recalc ? "恢复地图" : "绘制峰峰值";
-        $("recompute").setAttribute("aria-pressed", String(recalc));
-        $("windowNote").textContent = recalc
-          ? "同位置中位数 " + siteVoltage.get(s.vertex).toFixed(3) + " mV · 132 个位置，不插值。"
-          : "拖动时间窗，重算 132 处电压。地图 LAT 另有参考时刻。";
       }
       function drift() {
         const offset = +$("offset").value;
@@ -2931,30 +3876,9 @@ wall = B @ q
           fmt(D.values[n][1]) +
           " ms";
       }
-      function graph() {
-        const lo = +$("cut").value;
-        edges = D.edges.filter(([d, t]) => d / t >= lo && d / t <= 2);
-        const sites = new Set(edges.flatMap((e) => [e[2][0], e[2][e[2].length - 1]]));
-        $("edgeCount").textContent = edges.length;
-        $("edgeInfo").textContent = "条箭头，连接 " + sites.size + " 个位置";
-        $("gate").textContent = lo.toFixed(2);
-        const k = selected.vertex,
-          list = edges.filter(([, , p]) => p[0] === k || p[p.length - 1] === k).sort((a, b) => a[0] - b[0]);
-        $("neighborhood").textContent = "当前点 · " + list.length + " 条邻边。点选一行可沿边跳转。";
-        const box = $("neighbors");
-        box.replaceChildren();
-        for (const [d, t, path] of list) {
-          const start = path[0],
-            end = path[path.length - 1],
-            other = start === k ? end : start;
-          smallButton(box, start + " → " + end + "    Δ " + t.toFixed(2) + " ms    " + (d / t).toFixed(2), () =>
-            choose(groups.get(other)[0]),
-          );
-        }
-        if (!list.length) smallButton(box, "查看 P1003", () => choose(byId.get(1003)));
-      }
       const fmt = (x) => (x == null ? "—" : String(+x.toFixed(4)));
       function update() {
+        $("siteTip").hidden = true;
         const s = selected,
           m = D.values[s.vertex];
         $("record").value = String(s.pid);
@@ -3000,7 +3924,7 @@ wall = B @ q
                 ? "教学插值"
                 : view === 2
                   ? "由早到晚"
-                  : "左心室 · Pt1") + "<span>窦性心律</span>";
+                  : "ARGO Pt1 · 左心室") + "<span>窦性心律</span>";
         $("meaning").textContent = [
           "电压受接触、方向与电极间距影响，颜色在 5 mV 截顶。",
           "负值表示早于参考时刻，色阶在 ±100 ms 截断。",
@@ -3026,9 +3950,406 @@ wall = B @ q
                 (recalc ? "仅采样点" : view === 2 ? "→ 激动方向" : "<i></i>" + (mode ? "超出范围" : "缺值")) +
                 "</div>";
         $("dots").disabled = recalc;
+        if (measure < 2) {
+          const scale = $("legend").querySelector(".strip");
+          const source = recalc ? siteVoltage.get(s.vertex) : active[s.vertex][measure];
+          if (source != null) {
+            const offset = measure ? (source + 100) / 200 : source / 5;
+            const mark = document.createElement("i");
+            mark.className = "colorTick";
+            mark.style.left = 100 * Math.min(1, Math.max(0, offset)) + "%";
+            scale.append(mark);
+          }
+        }
         if (!view) trace();
         queueDraw();
       }
+
+      // Recording time is relative to the start of each acquisition. It is independent of map LAT.
+      let reference = null,
+        sample = 150,
+        channels = [];
+      const tracks = [
+        ["trace", "双极", "#006e62"],
+        ["uni", "单极", "#3256a2"],
+        ["lead", "II", "#97510d"],
+      ];
+      const X = (i) => 56 + (i * 367) / 300,
+        Y = (j, value) => 32 + 60 * j - value * channels[j];
+      for (const s of D.signals) $("reference").add(new Option("P" + s.pid + "  ·  " + s.label, s.pid));
+      $("reference").onchange = (e) => {
+        reference = byId.get(+e.target.value);
+        trace();
+        queueDraw();
+      };
+      $("swap").onclick = () => choose(reference);
+      $("dismiss").onclick = () => {
+        reference = null;
+        trace();
+        queueDraw();
+        $("compare").focus({ preventScroll: true });
+      };
+      $("compare").onclick = () => {
+        reference = selected;
+        choose(byId.get(selected.pid === 71 ? 1003 : 71));
+        $("reference").focus({ preventScroll: true });
+      };
+      $("pairDemo").onclick = () => {
+        reset();
+        $("compare").click();
+        $("lab").scrollIntoView({ block: "start" });
+      };
+      [40, 150].forEach((value, i) => {
+        $("windowPresets").children[i].onclick = () => {
+          $("window").value = value;
+          $("window").dispatchEvent(new Event("input"));
+        };
+      });
+      function inspectSample(i) {
+        sample = Math.max(0, Math.min(300, Math.round(i)));
+        const time = sample + 1900 + " ms";
+        $("probeTime").textContent = time;
+        $("probeLine").setAttribute("transform", "translate(" + X(sample) + " 0)");
+        $("referenceReadout").hidden = !reference;
+        if (reference) $("referenceReadout").firstElementChild.textContent = "P" + reference.pid;
+        const labels = tracks.map(([key, name], j) => {
+          const value = selected[key][sample];
+          const marker = $("probeMark" + j);
+          marker.setAttribute("cy", Y(j, value));
+          const label = name + " " + value.toFixed(3);
+          $(["probeBip", "probeUni", "probeLead"][j]).textContent = label;
+          if (reference) {
+            const alt = name + " " + reference[key][sample].toFixed(3);
+            $("referenceReadout").children[j + 1].textContent = alt;
+            return label + " mV, P" + reference.pid + " " + alt;
+          }
+          return label;
+        });
+        $("probe").setAttribute("aria-valuenow", sample + 1900);
+        $("probe").setAttribute("aria-valuetext", time + ", " + labels.join(" mV, ") + " mV");
+      }
+      function probeAt(e) {
+        const point = new DOMPoint(e.clientX, e.clientY).matrixTransform($("waves").getScreenCTM().inverse());
+        inspectSample(((point.x - 56) * 300) / 367);
+      }
+      $("waves").onpointerdown = (e) => {
+        if (!e.isPrimary) return;
+        $("probe").focus({ preventScroll: true });
+        $("waves").setPointerCapture(e.pointerId);
+        probeAt(e);
+      };
+      $("waves").onpointermove = (e) => {
+        if (e.isPrimary && (e.pointerType === "mouse" || $("waves").hasPointerCapture(e.pointerId))) probeAt(e);
+      };
+      $("probe").onkeydown = (e) => {
+        const steps = {
+          ArrowLeft: -1,
+          ArrowRight: 1,
+          ArrowDown: -1,
+          ArrowUp: 1,
+          PageDown: -10,
+          PageUp: 10,
+          Home: -300,
+          End: 300,
+        };
+        if (Object.hasOwn(steps, e.key)) {
+          e.preventDefault();
+          inspectSample(sample + steps[e.key]);
+        }
+      };
+      function trace() {
+        const s = selected,
+          records = groups.get(s.vertex);
+        const peers = $("siblings");
+        const key = (records.length > 1 ? s.vertex : "examples").toString();
+        if (peers.dataset.key !== key) {
+          peers.dataset.key = key;
+          peers.replaceChildren();
+          peers.append(records.length > 1 ? "同一位置" : "示例记录");
+          for (const alt of records.length > 1 ? records : [byId.get(71), byId.get(1003)]) {
+            smallButton(peers, "P" + alt.pid, () => choose(alt));
+            peers.lastChild.dataset.pid = alt.pid;
+          }
+        }
+        for (const b of peers.children) b.setAttribute("aria-pressed", String(+b.dataset.pid === s.pid));
+        $("overlay").hidden = !reference;
+        $("compare").hidden = !!reference;
+        $("compare").textContent = "对照 P" + (s.pid === 71 ? 1003 : 71);
+        const pp = amplitude(s);
+        if (reference) {
+          for (const opt of $("reference").options) opt.disabled = +opt.value === s.pid;
+          $("reference").value = String(reference.pid);
+          const refPP = amplitude(reference),
+            diff = pp - refPP;
+          $("primaryPP").textContent = "P" + s.pid + " " + pp.toFixed(3);
+          $("referencePP").textContent = "P" + reference.pid + " " + refPP.toFixed(3);
+          $("deltaPP").textContent = "Δ " + (diff > 0 ? "+" : "") + diff.toFixed(3) + " mV";
+        }
+        let g = '<g font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#476270">';
+        const l = X(150 - half),
+          r = X(150 + half);
+        g += '<rect x="56" y="3" width="367" height="178" fill="#f7f9fa"/>';
+        g += '<rect x="' + l + '" y="3" width="' + (r - l) + '" height="178" fill="#e5f4f0"/>';
+        if (s.bounds)
+          g +=
+            '<rect x="' +
+            X(s.bounds[0] - 1900) +
+            '" y="3" width="' +
+            (X(s.bounds[1] - 1900) - X(s.bounds[0] - 1900)) +
+            '" height="58" fill="#ffe1ad"/>';
+        for (let i = 0; i <= 300; i += 50)
+          g +=
+            '<path d="M' +
+            X(i) +
+            ' 3V181" stroke="#b0cbcd" stroke-dasharray="2 3"/><text x="' +
+            X(i) +
+            '" y="196" text-anchor="middle">' +
+            (1900 + i) +
+            "</text>";
+        if (half < 150) g += '<path d="M' + l + " 3V181 M" + r + ' 3V181" stroke="#238478" stroke-width="1.2"/>';
+        let marks = "";
+        tracks.forEach(([key, name, stroke], j) => {
+          const arr = s[key],
+            y = 32 + 60 * j;
+          // Scale each pair jointly so that identical amplitudes have identical heights.
+          const peak = Math.max(
+            0.01,
+            Math.ceil(Math.max(...arr.map(Math.abs), ...(reference?.[key] || []).map(Math.abs)) * 100) / 100,
+          );
+          channels[j] = 26 / peak;
+          g +=
+            '<text x="1" y="' +
+            (y - 4) +
+            '" font-weight="600" fill="' +
+            stroke +
+            '">' +
+            (j === 2 ? "ECG II" : name) +
+            '</text><text x="1" y="' +
+            (y + 12) +
+            '">±' +
+            peak.toFixed(2) +
+            '</text><path d="M56 ' +
+            y +
+            'h367" stroke="#b1c7ca"/>';
+          const line = (values, pen, style) =>
+            '<polyline stroke="' +
+            pen +
+            '" fill="none" stroke-linejoin="round" ' +
+            style +
+            ' points="' +
+            values.map((v, i) => X(i).toFixed(2) + "," + Y(j, v).toFixed(2)).join(" ") +
+            '"/>';
+          if (reference) g += line(reference[key], "#7c43b4", 'stroke-width="1.45" stroke-dasharray="4 2"');
+          g += line(arr, stroke, 'stroke-width="1.55"');
+          if (!j) {
+            const samples = arr.slice(150 - half, 151 + half);
+            for (const extreme of [Math.min(...samples), Math.max(...samples)])
+              g +=
+                '<circle fill="#a3341d" stroke="white" cx="' +
+                X(150 - half + samples.indexOf(extreme)) +
+                '" cy="' +
+                Y(j, extreme) +
+                '" r="3.4"/>';
+          }
+          marks +=
+            '<circle id="probeMark' + j + '" r="3.1" fill="' + stroke + '" stroke="#fff" stroke-width="1.3"/>';
+        });
+        $("waves").innerHTML =
+          g +
+          '<g id="probeLine"><path d="M0 3V181" stroke="#204354" stroke-width="1.1" opacity=".75"/>' +
+          marks +
+          "</g></g>";
+        inspectSample(sample);
+        $("pp").textContent = pp.toFixed(3) + " mV 峰峰值";
+        $("cls").textContent = "P" + s.pid + " · " + { P: "生理电位", A: "异常心室电位", U: "未确定" }[s.label];
+        $("waveinfo").textContent =
+          s.channel +
+          " · " +
+          s.uniName +
+          " · 1 kHz" +
+          (s.bounds ? " · 专家标注 " + s.bounds.join("–") + " ms" : "");
+        $("waveinfo").textContent +=
+          " · " +
+          (reference
+            ? "虚线为对照，同一行共用毫伏刻度。按各自记录起点对齐。"
+            : "各行独立量程，单位 mV。时间从记录起点算起。");
+        $("span").textContent = 2050 - half + "–" + (2050 + half) + " ms";
+        $("window").setAttribute("aria-valuetext", $("span").textContent);
+        setBtn("windowPresets", half === 150 ? 1 : half === 40 ? 0 : -1);
+        $("recompute").textContent = recalc ? "恢复地图" : "绘制峰峰值";
+        $("recompute").setAttribute("aria-pressed", String(recalc));
+        $("windowNote").textContent = recalc
+          ? "同位置中位数 " + siteVoltage.get(s.vertex).toFixed(3) + " mV · 132 个位置，不插值。"
+          : "拖动测量窗，重算 132 处电压。地图 LAT 另有参考时刻。";
+      }
+
+      // Visits follow the user's clicks. Every mesh path still points from early to late.
+      const graphTrail = new Set();
+      let graphVisits = [],
+        graphMessage = "";
+      const graphEdges = (lo) => D.edges.filter(([d, t]) => d / t >= lo && d / t <= 2);
+
+      function clearGraphTrail() {
+        graphVisits = [];
+        graphTrail.clear();
+        graphMessage = "";
+      }
+      function graphVertices() {
+        return graphVisits.at(-1)?.vertex === selected.vertex
+          ? graphVisits.map((s) => s.vertex)
+          : [selected.vertex];
+      }
+
+      // Only a continuous, strictly monotone walk can be restored or shown as one path.
+      function graphSegments(vertices, links) {
+        if (
+          !Array.isArray(vertices) ||
+          !vertices.length ||
+          vertices.length > seeds.length ||
+          vertices.at(-1) !== selected.vertex ||
+          !vertices.every((v) => groups.has(v))
+        )
+          return null;
+        const paths = [];
+        const forward = D.values[vertices[0]][1] < D.values[selected.vertex][1];
+        for (let i = 1; i < vertices.length; i++) {
+          const a = vertices[forward ? i - 1 : i],
+            b = vertices[forward ? i : i - 1];
+          const link = links.find(([, , path]) => path[0] === a && path.at(-1) === b);
+          if (!link) return null;
+          paths.push(link[2]);
+        }
+        return paths;
+      }
+      function restoreGraphTrail(vertices, pids = []) {
+        clearGraphTrail();
+        const paths = graphSegments(vertices, graphEdges(+$("cut").value));
+        if (!paths) return false;
+        graphVisits = vertices.map((v, i) => {
+          if (v === selected.vertex) return selected;
+          const record = byId.get(pids[i]);
+          return record?.vertex === v ? record : groups.get(v)[0];
+        });
+        paths.forEach((path) => graphTrail.add(path));
+        return true;
+      }
+
+      function graphReturn(index) {
+        graphVisits.length = index + 1;
+        graphMessage = "";
+        choose(graphVisits[index]);
+      }
+      $("graphBack").onclick = () => {
+        graphReturn(graphVisits.length - 2);
+        if ($("graphBack").disabled) $("neighbors").firstElementChild.focus({ preventScroll: true });
+      };
+      $("graphClear").onclick = () => {
+        clearGraphTrail();
+        update();
+        $("neighbors").firstElementChild.focus({ preventScroll: true });
+      };
+
+      function graphFollow(other, next) {
+        const previous = graphVisits.at(-2);
+        graphMessage = "";
+        if (previous?.vertex === other) {
+          graphReturn(graphVisits.length - 2);
+        } else {
+          const now = D.values[selected.vertex][1];
+          if (previous && (now - D.values[previous.vertex][1]) * (D.values[other][1] - now) < 0) {
+            graphMessage = "追踪方向已改变，起点为顶点 " + selected.vertex;
+            graphVisits = [selected];
+          }
+          graphVisits.push(groups.get(other)[0]);
+          choose(graphVisits.at(-1));
+        }
+        const box = $("neighbors");
+        const neighbor = box.querySelector(next ? ".outbound" : ".inbound") || box.firstElementChild;
+        box.scrollTop = neighbor.offsetTop - box.firstElementChild.offsetTop;
+        neighbor.focus({ preventScroll: true });
+      }
+
+      function graphHistory() {
+        const k = selected.vertex;
+        if (graphVisits.at(-1)?.vertex !== k) clearGraphTrail();
+        const paths = graphSegments(graphVertices(), edges);
+        graphTrail.clear();
+        if (!paths) {
+          graphVisits = [];
+          graphMessage = "调整阈值后有边被剔除，路径已清空。";
+        } else {
+          paths.forEach((path) => graphTrail.add(path));
+        }
+        // Changing the recording at one location never adds a step.
+        if (!graphVisits.length) graphVisits.push(selected);
+        else graphVisits[graphVisits.length - 1] = selected;
+        const delta = D.values[k][1] - D.values[graphVisits[0].vertex][1];
+        $("totalLAT").textContent = Math.abs(delta).toFixed(2) + " ms";
+        $("graphBack").disabled = $("graphClear").disabled = !graphTrail.size;
+        $("graphNotice").textContent = graphMessage;
+        const route = $("graphRoute");
+        route.replaceChildren();
+        graphVisits.forEach(({ pid, vertex }, i) => {
+          const step = document.createElement("span");
+          if (i) step.append(delta > 0 ? "→ " : "← ");
+          if (vertex === k) {
+            const current = document.createElement("strong");
+            current.textContent = vertex;
+            current.setAttribute("aria-current", "step");
+            step.append(current);
+          } else {
+            smallButton(step, vertex, () => {
+              graphReturn(i);
+              $("neighbors").firstElementChild.focus({ preventScroll: true });
+            });
+            step.lastElementChild.setAttribute("aria-label", "返回顶点 " + vertex + " · P" + pid);
+          }
+          route.append(step);
+        });
+      }
+
+      function graph() {
+        const lo = +$("cut").value;
+        edges = graphEdges(lo);
+        const sites = new Set(edges.flatMap(([, , p]) => [p[0], p.at(-1)]));
+        $("edgeCount").textContent = edges.length;
+        $("edgeInfo").textContent = "条箭头，连接 " + sites.size + " 个位置";
+        $("gate").textContent = lo.toFixed(2);
+        graphHistory();
+
+        const k = selected.vertex;
+        const links = edges
+          .filter(([, , p]) => p[0] === k || p.at(-1) === k)
+          .sort((a, b) => Number(b[2][0] === k) - Number(a[2][0] === k) || a[0] - b[0]);
+        const out = links.filter(([, , p]) => p[0] === k).length;
+        $("neighborhood").textContent = links.length
+          ? out + " 条出边 · " + (links.length - out) + " 条入边"
+          : "此处无邻边";
+        const box = $("neighbors");
+        box.replaceChildren();
+        for (const [d, t, path] of links) {
+          const next = path[0] === k;
+          const other = next ? path.at(-1) : path[0];
+          const records = groups
+            .get(other)
+            .map((s) => "P" + s.pid)
+            .join(" · ");
+          const button = document.createElement("button");
+          const target = document.createElement("b"),
+            ratio = document.createElement("span"),
+            names = document.createElement("span");
+          button.className = next ? "outbound" : "inbound";
+          target.textContent = (next ? "出边至 " : "入边自 ") + other;
+          ratio.textContent = d.toFixed(3) + " ÷ " + t.toFixed(2) + " ≈ " + (d / t).toFixed(2);
+          names.textContent = records;
+          button.append(target, ratio, names);
+          button.onclick = () => graphFollow(other, next);
+          box.append(button);
+        }
+        if (!links.length) smallButton(box, "查看有邻边的位置 · P1003", () => choose(byId.get(1003)));
+        box.scrollTop = 0;
+      }
+
       let frame = 0;
       function queueDraw() {
         if (!frame)
@@ -3168,10 +4489,11 @@ wall = B @ q
           ctx.stroke();
           return true;
         }
+
         // The z buffer also controls picking and occlusion of graph segments.
         const visible = ([x, y, z]) =>
           x >= 0 && y >= 0 && x < w && y < h && z >= Z[Math.round(y) * w + Math.round(x)] - a * 2.7;
-        function edge(path, highlight, shift = false) {
+        function edge(path, highlight, shift = false, trail = false) {
           const pts = path.map((i) => P[i]);
           if (!pts.every(visible)) return;
           const p = pts[0],
@@ -3179,8 +4501,8 @@ wall = B @ q
             len = Math.hypot(q[0] - p[0], q[1] - p[1]) / ratio;
           if (len < 3) return;
           ctx.save();
-          ctx.strokeStyle = shift ? "#ffcb4c" : highlight ? "#fff37a" : "#e4f8ff";
-          ctx.lineWidth = ratio * (highlight ? 2.5 : 1.3);
+          ctx.strokeStyle = trail ? "#ffed67" : shift ? "#ffcb4c" : highlight ? "#fff37a" : "#e4f8ff";
+          ctx.lineWidth = ratio * (trail ? 3.6 : highlight ? 2.25 : 1.15);
           ctx.globalAlpha = highlight ? 1 : 0.76;
           ctx.shadowColor = "#061422";
           ctx.shadowBlur = 2.4 * ratio;
@@ -3188,6 +4510,13 @@ wall = B @ q
           ctx.beginPath();
           ctx.moveTo(p[0], p[1]);
           for (const point of pts.slice(1)) ctx.lineTo(point[0], point[1]);
+          if (trail) {
+            ctx.save();
+            ctx.lineWidth = ratio * 6;
+            ctx.strokeStyle = "#112c40";
+            ctx.stroke();
+            ctx.restore();
+          }
           ctx.stroke();
           if (!shift && len >= 8) {
             const pos = Math.floor((pts.length - 1) * 0.5),
@@ -3204,9 +4533,13 @@ wall = B @ q
           }
           ctx.restore();
         }
-        if (view === 2)
-          for (const [, , path] of edges)
-            edge(path, path[0] === selected.vertex || path[path.length - 1] === selected.vertex);
+        if (view === 2) {
+          for (const [, , path] of edges) {
+            const adjacent = path[0] === selected.vertex || path.at(-1) === selected.vertex;
+            if (!graphTrail.has(path)) edge(path, adjacent);
+          }
+          for (const path of graphTrail) edge(path, true, false, true);
+        }
         if (mode === 2)
           for (const [k, j] of shifted) {
             edge([k, j], k === selected.vertex, true);
@@ -3224,6 +4557,20 @@ wall = B @ q
             dot(project(rot([x - 54, y + 69, z - 130])), "#ff902a", 3.6, "#69320c");
         const sig = selected,
           pt = P[sig.vertex];
+        if (!view && reference && reference.vertex !== sig.vertex && visible(P[reference.vertex])) {
+          const [x, y] = P[reference.vertex];
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, 9 * ratio, 0, Math.PI * 2);
+          ctx.lineWidth = ratio * 5;
+          ctx.strokeStyle = "#43296b";
+          ctx.stroke();
+          ctx.setLineDash([ratio * 4, ratio * 3]);
+          ctx.lineWidth = ratio * 2;
+          ctx.strokeStyle = "#fcf0ff";
+          ctx.stroke();
+          ctx.restore();
+        }
         if (visible(pt)) {
           const x = pt[0],
             y = pt[1];
@@ -3245,11 +4592,54 @@ wall = B @ q
         } else $("occluded").hidden = false;
       }
       let drag = null;
+      function pickSite(e) {
+        const rect = canvas.getBoundingClientRect(),
+          x = e.clientX - rect.left,
+          y = e.clientY - rect.top;
+        let nearest = null,
+          best = e.pointerType === "mouse" ? 11 : 19;
+        for (const [a, b, i] of hits) {
+          const distance = Math.hypot(a - x, b - y);
+          if (distance < best) {
+            best = distance;
+            nearest = i;
+          }
+        }
+        return { x, y, nearest };
+      }
+      function hideTip() {
+        $("siteTip").hidden = true;
+        canvas.style.cursor = "";
+      }
+      function previewSite(e) {
+        const { x, y, nearest } = pickSite(e);
+        if (nearest === null) {
+          hideTip();
+          return;
+        }
+        canvas.style.cursor = "pointer";
+        const tip = $("siteTip"),
+          records = groups.get(nearest);
+        const [v, t] = D.values[nearest];
+        const value = recalc ? "中位数 " + siteVoltage.get(nearest).toFixed(3) : fmt(v);
+        tip.textContent =
+          records.map((s) => "P" + s.pid).join(" · ") + "\n" + value + " mV   LAT " + fmt(t) + " ms";
+        tip.hidden = false;
+        tip.style.left = Math.max(0, Math.min(canvas.clientWidth - tip.offsetWidth, x + 14)) + "px";
+        tip.style.top = (y < tip.offsetHeight + 14 ? y + 14 : y - tip.offsetHeight - 12) + "px";
+      }
+      canvas.onpointerleave = hideTip;
       canvas.onpointerdown = (e) => {
+        if (!e.isPrimary) return;
+        hideTip();
         canvas.setPointerCapture(e.pointerId);
         drag = [e.clientX, e.clientY, theta, phi, e.pointerId, false];
       };
       canvas.onpointermove = (e) => {
+        if (!drag && e.pointerType === "mouse") {
+          previewSite(e);
+          return;
+        }
         if (!drag || drag[4] !== e.pointerId) return;
         const dx = e.clientX - drag[0],
           dy = e.clientY - drag[1];
@@ -3261,27 +4651,16 @@ wall = B @ q
       };
       canvas.onpointerup = (e) => {
         if (drag && !drag[5] && drag[4] === e.pointerId) {
-          const rect = canvas.getBoundingClientRect(),
-            x = e.clientX - rect.left,
-            y = e.clientY - rect.top;
-          let nearest = null,
-            best = e.pointerType === "mouse" ? 11 : 19;
-          for (const [a, b, i] of hits) {
-            const d = Math.hypot(a - x, b - y);
-            if (d < best) {
-              best = d;
-              nearest = i;
-            }
-          }
+          const { nearest } = pickSite(e);
           if (nearest !== null) {
             const records = groups.get(nearest);
-            if (view === 1 && mode !== 2) openView(0);
             choose(records[(records.indexOf(selected) + 1) % records.length], false);
           }
         }
         drag = null;
       };
       canvas.onlostpointercapture = canvas.onpointercancel = () => (drag = null);
+
       canvas.onkeydown = (e) => {
         if (e.key.startsWith("Arrow")) {
           e.preventDefault();
@@ -3295,7 +4674,7 @@ wall = B @ q
         new IntersectionObserver(([entry]) => {
           if (!entry.isIntersecting && playing) toggle(false);
         }).observe(canvas);
-      reset();
+
       motion.addEventListener("change", (e) => {
         if (e.matches) toggle(false);
       });
@@ -3313,70 +4692,320 @@ wall = B @ q
       }
       $("rr").oninput = harmonic;
       harmonic();
-      // A separate control with known periodic input, matched to ring.py.
-      function ring(delay) {
-        const t = Array.from({ length: 8 }, (_, i) => 20 * i + (i === 3 ? delay : 0));
-        const p = t.map((v, i) => [
-          154 + 98 * Math.sin((i * Math.PI) / 4),
-          141 - 98 * Math.cos((i * Math.PI) / 4),
-        ]);
-        let markup =
-          '<defs><marker id="dir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007a70"/></marker></defs>';
-        let kept = 0;
-        p.forEach(([x, y], i) => {
-          const j = (i + 1) % 8,
-            [u, v] = p[j],
-            dt = (t[j] - t[i] + 160) % 160;
-          const ok = 10 / dt >= 0.2 && 10 / dt <= 2;
-          if (ok) kept++;
-          markup +=
-            '<path d="M' +
-            (x + 0.22 * (u - x)) +
-            " " +
-            (y + 0.22 * (v - y)) +
-            " L" +
-            (x + 0.73 * (u - x)) +
-            " " +
-            (y + 0.73 * (v - y)) +
-            '" stroke-width="3.6" ' +
-            (ok ? 'stroke="#007a70" marker-end="url(#dir)"' : 'stroke="#bf5737" stroke-dasharray="5 4"') +
-            "/>";
+
+      // Independent synthetic control. Keep the nominal times exact, including the 15 ms boundary.
+      const ring = (() => {
+        const period = 160,
+          count = 8,
+          spacing = 10;
+        const controls = $("ringbuttons");
+        const plot = $("ringplot");
+        const points = Array.from({ length: count }, (_, i) => {
+          const a = (i * 2 * Math.PI) / count;
+          return [155 + 98 * Math.sin(a), 145 - 98 * Math.cos(a)];
         });
-        p.forEach(([x, y], i) => {
-          markup +=
-            '<circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="15" fill="' +
-            (i === 3 ? "#a04627" : "#143d47") +
-            '"/><text x="' +
-            x +
-            '" y="' +
-            (y + 5) +
-            '" fill="white" font-size="14">' +
-            i +
-            '</text><text x="' +
-            (154 + (x - 154) * 1.315) +
-            '" y="' +
-            (146 + (y - 141) * 1.315) +
-            '" fill="#25434b" font-size="12">' +
-            t[i] +
-            "</text>";
+        let times, links, step, timer;
+        const finished = () => step === count || !links[step].keep;
+
+        function renderStep() {
+          const active = step % count,
+            done = finished();
+          const label = step === count ? "环路闭合" : done ? "剔除 3 → 4" : "当前点 " + active;
+          const clock = times[step] + " ms";
+          $("ringprogress").textContent = label + " · " + clock;
+          $("ringplay").textContent = timer ? "暂停" : done ? "重播" : step ? "继续" : "播放";
+          $("ringstep").disabled = done;
+          let drawing =
+            '<defs><marker id="ring-arrow" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#00786f"/></marker></defs>';
+          points.forEach(([x, y], i) => {
+            const [u, v] = points[(i + 1) % count];
+            const border = links[i].keep
+              ? 'stroke="#00786f" marker-end="url(#ring-arrow)"'
+              : 'stroke="#ac4326" stroke-dasharray="4 4"';
+            drawing +=
+              '<path d="M' +
+              (x + 0.27 * (u - x)) +
+              " " +
+              (y + 0.27 * (v - y)) +
+              " L" +
+              (x + 0.72 * (u - x)) +
+              " " +
+              (y + 0.72 * (v - y)) +
+              '" stroke-width="' +
+              (i < step ? 5 : 2.6) +
+              '" ' +
+              border +
+              "/>";
+            if (!links[i].keep) {
+              drawing +=
+                '<text x="' +
+                (x + u) / 2 +
+                '" y="' +
+                ((y + v) / 2 + 6) +
+                '" font-size="21" stroke="#e9f1ef" stroke-width="4" paint-order="stroke" fill="#ac4326">×</text>';
+            }
+          });
+          points.forEach(([x, y], i) => {
+            const color = i === 3 ? "#9c4423" : i < step ? "#00786f" : "#143d47";
+            if (i === active)
+              drawing +=
+                '<circle cx="' +
+                x +
+                '" cy="' +
+                y +
+                '" r="19" fill="none" stroke="' +
+                color +
+                '" stroke-width="2.5"/>';
+            drawing +=
+              '<circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="15" fill="' +
+              color +
+              '"/><text x="' +
+              x +
+              '" y="' +
+              (y + 5) +
+              '" fill="white" font-size="14">' +
+              i +
+              "</text>";
+            drawing +=
+              '<text x="' +
+              (155 + (x - 155) * 1.34) +
+              '" y="' +
+              (150 + (y - 145) * 1.34) +
+              '" font-size="13" fill="' +
+              color +
+              '">' +
+              times[i] +
+              "</text>";
+          });
+          plot.innerHTML =
+            '<g text-anchor="middle">' +
+            drawing +
+            '<text x="155" y="142" fill="#153d47" font-weight="600" font-size="22">' +
+            clock +
+            '</text><text x="155" y="164" font-size="13" fill="#354f59">' +
+            label +
+            "</text></g>";
+        }
+
+        function stop() {
+          clearTimeout(timer);
+          timer = null;
+        }
+        // Walk retained links once. A rejected link ends this traversal, not tissue activation.
+        function advance(play) {
+          stop();
+          if (!finished()) step++;
+          if (play && !finished()) schedule();
+          renderStep();
+        }
+        function schedule() {
+          const wait = motion.matches ? 950 : Math.max(350, links[step].dt * 36);
+          timer = setTimeout(() => advance(true), wait);
+        }
+        $("ringplay").onclick = () => {
+          if (timer) stop();
+          else {
+            if (finished()) step = 0;
+            schedule();
+          }
+          renderStep();
+        };
+        $("ringstep").onclick = () => advance(false);
+        $("ringreset").onclick = () => {
+          stop();
+          step = 0;
+          renderStep();
+        };
+        function pause() {
+          if (timer) {
+            stop();
+            renderStep();
+          }
+        }
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) pause();
         });
-        $("ringplot").innerHTML =
-          '<g text-anchor="middle" font-family="ui-monospace,monospace">' +
-          markup +
-          '<text x="154" y="138" font-size="19" fill="#153d47">160 ms</text><text x="154" y="158" font-size="12" fill="#466572">10 mm / 边</text></g>';
-        setBtn("ringbuttons", delay ? 1 : 0);
-        $("ringstatus").textContent = kept + " 条有向边 · " + (kept === 8 ? "1 个环" : "0 个环");
-        $("ringexplain").textContent = delay
-          ? "3 号点在 76 ms 激动，到 4 号点仅相差 4 ms。10 ÷ 4 = 2.50 mm/ms，超过上限，算法剔除 3 → 4。"
-          : "每一步相差 20 ms，包括跨周期的 7 → 0。每条边的比值均为 0.50 mm/ms。将 3 号点延后，观察通往 4 号点的边。";
-      }
-      $("ringbuttons").children[0].onclick = () => ring(0);
-      $("ringbuttons").children[1].onclick = () => ring(16);
+        motion.addEventListener("change", (e) => {
+          if (e.matches) pause();
+        });
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) pause();
+          }).observe(plot);
+        }
+
+        function configure(delay) {
+          stop();
+          step = 0;
+          // Repeat site 0 at t = 160 ms for the 7 → 0 link.
+          times = Array.from({ length: count + 1 }, (_, i) => (i * period) / count + (i === 3 ? delay : 0));
+          links = points.map((_, i) => {
+            const dt = times[i + 1] - times[i],
+              speed = spacing / dt;
+            return { dt, speed, keep: speed >= 0.2 && speed <= 2 };
+          });
+          const kept = links.filter((edge) => edge.keep).length;
+          plot.closest(".experiment").toggleAttribute("data-open", kept !== count);
+          $("ringdelay").value = delay;
+          $("ringdelay").setAttribute("aria-valuetext", delay + " ms");
+          $("ringvalue").textContent = "+" + delay + " ms";
+          setBtn(
+            "ringbuttons",
+            [...controls.children].findIndex((b) => +b.dataset.delay === delay),
+          );
+          $("ringstatus").textContent = kept + " 条有向边 · " + (kept === count ? "1 个环" : "0 个环");
+          for (const [name, link] of [
+            ["In", links[2]],
+            ["Out", links[3]],
+          ]) {
+            $("ring" + name + "Time").textContent = link.dt + " ms";
+            $("ring" + name + "Rate").textContent = link.speed.toFixed(2) + " mm/ms";
+          }
+          $("ringexplain").textContent = !delay
+            ? "从 0 号点沿箭头走。7 号点在 140 ms 激动，再过 20 ms 到达下一周期的 0 号点，环路闭合。"
+            : !links[3].keep
+              ? "3 号点延后到 76 ms，与 4 号点只差 4 ms。比值超过 2.00 mm/ms 上限，算法剔除 3 → 4。"
+              : delay === 15
+                ? "网页算得 2.00 mm/ms，恰好保留 3 → 4。OpenDGM 0.5.2 以 float16 存储相位，舍入后算得 2.000616 mm/ms，剔除该边，未检出环路。"
+                : "3 号点激动延后，2 → 3 的间隔变长，3 → 4 的间隔变短。两个比值仍在 0.20–2.00 mm/ms 以内。";
+          renderStep();
+        }
+        for (const button of controls.children) button.onclick = () => configure(+button.dataset.delay);
+        $("ringdelay").oninput = (e) => configure(+e.target.value);
+        return configure;
+      })();
       ring(0);
+
+      // Share only the display settings of this public teaching dataset.
+      const panelNames = ["signals", "coverage", "graph"];
+      const layerNames = ["voltage", "timing", "mesh", "replay"];
+      const otherLanguage = $("langSwitch").href;
+      function shareURL(base = location.href, cycleOnly = false) {
+        const url = new URL(base);
+        url.search = "";
+        url.hash = cycleOnly ? "cycle" : "lab";
+        const q = url.searchParams;
+        if (cycleOnly) {
+          q.set("delay", $("ringdelay").value);
+          return url.href;
+        }
+        q.set("record", selected.pid);
+        if (view) q.set("view", panelNames[view]);
+        if (reference) q.set("compare", reference.pid);
+        if (sample !== 150) q.set("sample", 1900 + sample);
+        if (half !== 150) q.set("window", 2 * half);
+        if (recalc) q.set("map", "pp");
+        else if (view !== 2 && measure) q.set("map", layerNames[measure]);
+        if (measure === 3) q.set("time", +ms.toFixed(5));
+        if (mode === 1) q.set("radius", limit);
+        if (mode === 2) q.set("offset", $("offset").value);
+        if (+$("cut").value !== 0.2) q.set("cut", $("cut").value);
+        const path = graphVertices();
+        if (path.length > 1) {
+          q.set("path", path.join("-"));
+          const previous = graphVisits.slice(0, -1);
+          if (previous.some((s) => groups.get(s.vertex)[0] !== s))
+            q.set("pids", previous.map((s) => s.pid).join("-"));
+        }
+        if (zoom !== (view === 2 ? 3 : 1)) q.set("zoom", zoom);
+        if (!$("dots").checked) q.set("sites", "0");
+        if ($("lesions").checked) q.set("ablation", "1");
+        q.set("angle", [theta, phi].map((angle) => +angle.toFixed(6)).join(","));
+        if (+$("ringdelay").value) q.set("delay", $("ringdelay").value);
+        return url.href;
+      }
+      function loadView() {
+        reset();
+        const q = new URLSearchParams(location.search);
+        if (!q.size) return;
+        const numeric = (key, min, max, defaultValue, step = 0) => {
+          const raw = q.get(key),
+            n = Number(raw);
+          if (!raw?.trim() || !Number.isFinite(n) || n < min || n > max) return defaultValue;
+          if (step && Math.abs(n - Math.round(n / step) * step) > 1e-7) return defaultValue;
+          return n;
+        };
+        selected = byId.get(Number(q.get("record"))) || selected;
+        const other = byId.get(Number(q.get("compare")));
+        if (other && other !== selected) reference = other;
+        focusPoint();
+        openView(Math.max(0, panelNames.indexOf(q.get("view"))));
+        if (view !== 2) measure = Math.max(0, layerNames.indexOf(q.get("map")));
+        half = numeric("window", 20, 300, 300, 10) / 2;
+        $("window").value = half;
+        sample = numeric("sample", 1900, 2200, 2050, 1) - 1900;
+        recalc = !view && q.get("map") === "pp";
+        $("cut").value = numeric("cut", 0.02, 1.5, 0.2, 0.01);
+        if (view === 1 && q.has("offset")) {
+          mode = 2;
+          measure = 2;
+          $("offset").value = numeric("offset", 0, 6, 2, 0.5);
+        } else if (view === 1 && q.has("radius")) {
+          mode = 1;
+          limit = numeric("radius", 0, 40, 10, 1);
+          $("radius").value = limit;
+        }
+        if (q.has("path")) {
+          const parseList = (key) =>
+            q
+              .get(key)
+              ?.split("-", seeds.length + 1)
+              .map(Number) || [];
+          restoreGraphTrail(parseList("path"), parseList("pids"));
+        }
+        if (["1", "3"].includes(q.get("zoom"))) zoom = +q.get("zoom");
+        const angles = q.get("angle")?.split(",").map(Number);
+        if (angles?.length === 2 && angles.every((a) => Number.isFinite(a) && Math.abs(a) < 10000))
+          [theta, phi] = angles;
+        $("dots").checked = recalc || q.get("sites") !== "0";
+        $("lesions").checked = q.get("ablation") === "1";
+        ms = numeric("time", -145, 110, -10);
+        ring(numeric("delay", 0, 16, 0, 1));
+        update();
+      }
+      function setLanguageLink() {
+        const url = new URL(shareURL(otherLanguage));
+        if (
+          [
+            "#cycle",
+            "#reproduce",
+            "#tools",
+            "#principles",
+            "#papers",
+            "#auckland",
+            "#products",
+            "#inverse",
+          ].includes(location.hash)
+        )
+          url.hash = location.hash;
+        $("langSwitch").href = url.href;
+      }
+      for (const event of ["pointerdown", "focus", "click", "contextmenu"])
+        $("langSwitch").addEventListener(event, setLanguageLink);
+      function attachCopy(id, cycleOnly) {
+        const button = $(id),
+          label = button.querySelector("span"),
+          original = label.textContent;
+        let timer;
+        button.onclick = async () => {
+          const link = shareURL(location.href, cycleOnly);
+          try {
+            await navigator.clipboard.writeText(link);
+            label.textContent = "已复制";
+            clearTimeout(timer);
+            timer = setTimeout(() => (label.textContent = original), 2200);
+          } catch {
+            window.prompt("复制以下链接", link);
+          }
+        };
+      }
+      attachCopy("copyView", false);
+      attachCopy("copyRing", true);
+      loadView();
 
       $("savecode").onclick = () => {
         let url = URL.createObjectURL(new Blob([$("source").textContent], { type: "text/plain;charset=utf-8" }));
